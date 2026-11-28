@@ -1,929 +1,134 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="icon" href="assets/esteva_headshot_urotoday.JPG">
-
-    <title>Andre Esteva</title>
-
-    <!-- Bootstrap core CSS -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-
-    <link href="//netdna.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet">
-    <link href='https://fonts.googleapis.com/css?family=Merriweather:300' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Noto+Sans' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Raleway:100,300,400,600,700' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Roboto:100,300' rel='stylesheet' type='text/css'>
-
-<script>
-function scrollToMiddle(event, sectionId) {
-    event.preventDefault(); // Prevent the default anchor behavior
-    const element = document.getElementById(sectionId);
-    const offset = element.getBoundingClientRect().top + window.pageYOffset - (window.innerHeight / 2) + (element.clientHeight / 2);
-    window.scrollTo({ top: offset, behavior: 'smooth' });
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andre Esteva</title>
+<meta name="description" content="Andre Esteva, PhD, is an entrepreneur and AI scientist. He is Co-Founder &amp; CEO of ArteraAI.">
+<link rel="icon" href="assets/esteva_headshot_urotoday.JPG">
+<style>
+:root{--text:#1c1c1e;--muted:#62636a;--link:#1d4f91;--line:#e2e3e6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:64px 20px 80px}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.top{display:flex;align-items:center;gap:28px}
+.top img{width:128px;height:128px;border-radius:50%;object-fit:cover;flex:none}
+h1{font-size:34px;line-height:1.2;font-weight:600}
+.top p{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:2px 20px}
+.top .row{margin-top:6px}
+section{margin-top:64px}
+h2{font-size:22px;line-height:1.3;font-weight:600;margin-bottom:20px}
+.bio{margin-top:40px}
+.bio p+p{margin-top:1em}
+.co{display:grid;grid-template-columns:112px minmax(0,1fr);gap:28px;align-items:start}
+.co+.co{margin-top:32px}
+.co img{width:112px;height:72px;object-fit:contain;object-position:left}
+.co img[src*="cresta"]{margin-left:-9px}
+.has-cover{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:24px;align-items:start}
+.cover{font-size:13px;color:var(--muted)}
+.cover img{display:block;width:96px;height:auto;margin-bottom:4px}
+h3{font-size:17px;font-weight:600}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px}
+.year{display:grid;grid-template-columns:88px minmax(0,1fr);padding:24px 0;border-top:1px solid var(--line)}
+.year>h3{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.pub+.pub{margin-top:24px}
+h4{font-size:17px;line-height:1.45;font-weight:500}
+h4+h4{margin-top:10px}
+h4 a{color:inherit}
+.venue{color:var(--muted);font-size:15px;margin-top:2px}
+details{font-size:15px}
+summary{cursor:pointer;color:var(--muted);width:fit-content;padding:2px 0}
+.more{padding:8px 0;color:var(--muted);overflow-wrap:anywhere}
+.more strong{color:var(--text)}
+.links{margin-top:10px}
+.more ul{margin:2px 0 6px;padding-left:20px}
+.cites{margin:0 0 36px;display:grid;grid-template-columns:auto minmax(0,420px);justify-content:start;gap:8px 48px;align-items:end;font-size:13px;color:var(--muted)}
+.cites .h{font-size:15px;padding-bottom:20px}
+.cites .h span{display:block;font-size:34px;line-height:1.1;font-weight:600;color:var(--text)}
+.cites ul{list-style:none;margin:0;padding:24px 0 0;display:flex;align-items:end}
+.cites li{cursor:pointer;flex:1;min-width:0;text-align:center}
+.cites .bar{display:block;position:relative;width:20px;margin:0 auto;background:var(--link);border-radius:3px 3px 0 0}
+.cites b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-weight:400;color:var(--text);background:#fff;padding:0 3px;visibility:hidden;font-variant-numeric:tabular-nums}
+.cites li:last-child b,.cites li:hover b,.cites li:focus b{visibility:visible}
+.cites ul:has(li:not(:last-child):is(:hover,:focus)) li:last-child b{visibility:hidden}
+.cites .yr{display:block;border-top:1px solid var(--line);padding-top:2px;font-variant-numeric:tabular-nums}
+.cites .yr i{font-style:normal}
+.cites figcaption{grid-column:1/-1}
+@media(max-width:560px){
+ main{padding-top:32px}
+ .top{gap:18px}.top img{width:88px;height:88px}h1{font-size:28px}
+ .cites{gap:8px 20px;font-size:12px}.cites .bar{width:14px}.cites .yr{font-size:12px}.cites .yr i{display:none}.cites .yr::before{content:"\2019"}
+ .co{grid-template-columns:minmax(0,1fr);gap:10px}.co img{height:48px;object-position:left}
+ .has-cover{grid-template-columns:minmax(0,1fr) 80px;gap:16px}.cover img{width:80px}
+ .year{grid-template-columns:minmax(0,1fr);gap:8px}
 }
-</script>
-
-    <!-- Custom styles for this template -->
-    <link href="carousel.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-
-    <style>
-    .paper-title {
-      font-size: large;
-    }
-    .paper-desc {
-      font-size: small;
-    }
-    .paper-authors {
-      font-style: italic;
-      font-size: small;
-    }
-    .paper-image {
-      width: 100%;
-      margin-bottom: 20%;
-    }
-    .paper-venue {
-      margin-bottom: 3%;
-      color: #668cff;
-    }
-    .presentation-title {
-      font-size: large;
-      margin-bottom: 1%;
-    }
-    .university-image {
-      width: 100%;
-    }
-
-    .experience-title{
-      font-size: large;
-    }
-    .experience-info {
-      margin-bottom: 3%;
-      font-style: italic;
-    }
-    .experience-image {
-      width: 100%;
-      margin-bottom: 20%;
-    }
-    .centered {
-      text-align: center;
-    }
-    .col-xs-3 .col-left {
-
-    }
-    </style>
-  </head>
-
-<!-- NAVBAR
-================================================== -->
-  <body>
-    <div class="navbar-wrapper">
-      <div class="container">
-
-        <nav class="navbar navbar-inverse navbar-static-top">
-          <div class="container">
-            <div class="navbar-header">
-              <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-              </button>
-              <a class="navbar-brand">Homepage | </a>
-            </div>
-            <div id="navbar" class="navbar-collapse collapse">
-              <ul class="nav navbar-nav">
-                <li><a href="https://twitter.com/andreesteva" target="_blank">Twitter</a></li>
-                <li><a href="https://andreesteva.com/in.html" target="_blank">LinkedIn</a></li>
-                <li><a href="http://andreesteva.com/scholar.html" target="_blank">Google Scholar</a></li>
-              </ul>
-            </div>
-          </div>
-        </nav>
-
-      </div>
-    </div>
-
-    <!-- <div class="fullscreen background" src="assets/Stanford1.jpg" style="background-image: url(assets/Stanford1.jpg);" data-img-width="2125" data-img-height="1080">
-    </div> -->
-
-
-    <!-- Carousel
-    ================================================== -->
-    <div id="myCarousel" class="carousel slide" data-ride="carousel">
-      <div class="carousel-inner" role="listbox">
-        <div class="item active">
-          <img class="img-header" src="assets/Stanford1.jpg" alt="First slide" align="center" height="fullscreen">
-          <div class="container">
-
-            <div class="carousel-caption">
-              <div class="header">Andre Esteva</div>
-              <!-- <h4 class="carousel-heading">Stanford PhD student </h4> -->
-              <!-- <small> esteva _at_ cs.stanford.edu </small> <br> -->
-            <img class="img-circle" src="assets/esteva_headshot_urotoday.JPG" alt="Generic placeholder image" width="140" height="140">
-              <div class="header-desc">andre.esteva@gmail.com</div>
-
-            </div>
-          </div>
-          <!-- <div class="container">
-          </div> -->
-        </div>
-      </div>
-    </div>
-
-
-
-    <!-- ================================================== All Content ================================================== -->
-    <div class="container marketing">
-
-      <!-- ==================== Press Articles ==================== -->
-
-      <div class="row featurette" id="press">
-        <div class="col-xs-2">
-          <h1 class="featurette-heading">
-            <a href="https://fortune.com/2017/01/26/stanford-ai-skin-cancer/" target="_blank"><img class="img-responsive grayscale" src="assets/fortune-logo.gif" alt="Fortune" width="100%"></a>
-          </h1>
-        </div>
-        <div class="col-xs-2">
-          <h1 class="featurette-heading">
-            <a href="https://www.bloomberg.com/news/articles/2017-06-29/diagnosing-skin-cancer-with-google-images" target="_blank"><img class="img-responsive grayscale" src="assets/bloomberg.svg" alt="Bloomberg" width="100%"></a>
-          </h1>
-        </div>
-        <div class="col-xs-2">
-          <h1 class="featurette-heading">
-            <a href="http://www.bbc.com/news/health-38717928" target="_blank"><img class="img-responsive grayscale" src="assets/bbc-logo.png" alt="BBC" width="100%"></a>
-          </h1>
-        </div>
-        <div class="col-xs-2">
-          <h1 class="featurette-heading">
-            <a href="https://www.wsj.com/articles/computers-turn-medical-sleuths-and-identify-skin-cancer-1486740634?emailToken=JRrzcPt+aXiegNA9bcw301gwc7UFEfTMWk7NKjXPN0TNv3XR5Pmlyrgph8DyqGWjAEd26tYY7mAuACbSgWwvV8aXkLNl1A74KycC8smailE=" target="_blank"><img class="img-responsive grayscale" src="assets/wsj-logo.png" alt="The Wall Street Journal" width="100%"></a>
-          </h1>
-        </div>
-        <div class="col-xs-2">
-          <h1 class="featurette-heading">
-            <a href="https://www.forbes.com/sites/forbestechcouncil/2017/09/27/what-can-computer-vision-do-in-the-palm-of-your-hand/#56176cd147a7" target="_blank"><img class="img-responsive grayscale" src="assets/forbes.png" alt="FORBES"  width="100%"></a>
-          </h1>
-        </div>
-        <div class="col-xs-2">
-          <h1 class="featurette-heading">
-            <a href="https://www.scientificamerican.com/article/deep-learning-networks-rival-human-vision1/" target="_blank"><img class="img-responsive grayscale" src="assets/scientific_american.png" alt="Scientific American" width="100%"></a>
-          </h1>
-        </div>
-      </div>
-
-      <!-- ==================== About ==================== -->
-      <div class="row featurette" id="about">
-        <div class="col-sm-12">
-          <h1 class="featurette-heading">
-             <!-- About <hr> -->
-             <hr>
-             About
-          </h1>
-          <p class="lead" style="text-align:justify">
-            Andre Esteva, PhD, is an American entrepreneur and AI scientist. He is Co-Founder &amp; CEO of <a href="https://artera.ai" target="_blank">ArteraAI</a>, a tech startup that sells an AI platform to cancer clinics that doctors use to personalize treatment for patients. The platform is FDA-cleared, Medicare-covered, and standard of care (i.e. in NCCN guidelines).
-            ArteraAI was named a <a href="https://time.com/7094698/arterai-multimodal-artificial-intelligence/" target="_blank">TIME 2024 Best Invention</a> and selected for the World Economic Forum's <a href="https://initiatives.weforum.org/innovator-communities/globalinnovators" target="_blank">Global Innovators</a> as one of the world's top growth-stage companies.
-            </p>
-          <p class="lead" style="text-align:justify">
-            He was named to the 2025 <a href="https://time.com/collections/time100-health-2025/7279595/andre-esteva/" target="_blank">TIME100 Health</a> list and to <a href="https://www.modernhealthcare.com/awards/andre-esteva-40-under-40-2025" target="_blank">Modern Healthcare's 40 Under 40</a> for 2025.
-            He has co-founded <a href="https://www.linkedin.com/in/andre-esteva-phd-ab6b2438/" target="_blank">two venture-backed companies</a> (1 active, 1 <a href="https://www.axios.com/pro/enterprise-software-deals/2026/11/03/salesforce-cresta-software-deals" target="_blank">exited to Salesforce for $2.7B</a>). Previously, he was Head of Medical AI at Salesforce Research, and held engineering roles at Google Research, Sandia National Labs, and GE Healthcare.
-          </p>
-          <p class="lead" style="text-align:justify">
-            His research has been cited over
-            <a href="https://scholar.google.com/citations?user=MN8r_gMAAAAJ&hl=en" target="_blank">45,000</a> times.
-            His publications have appeared on the covers of <a href="https://cs.stanford.edu/people/esteva/nature/" target="_blank">Nature</a> and <a href="https://www.nature.com/nm/volumes/26/issues/9" target="_blank">Nature Medicine</a>—the first to show AI matching doctors at diagnosis. His work is featured in <a href="https://www.cell.com/cell/fulltext/S0092-8674(18)30364-7" target="_blank">Cell</a>, <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(19)32726-6/abstract" target="_blank">The Lancet</a>, NeurIPS, <a href="https://time.com/6325485/ai-cancer-moonshot/" target="_blank">TIME</a>, and widely covered by the WSJ, Fortune, BBC, The Economist, and hundreds of outlets.
-          </p>
-          <p class="lead" style="text-align:justify">
-            He earned his PhD in Machine Learning and Computer Vision at Stanford, and graduated with highest honors in Electrical Engineering and Pure Math from UT-Austin, where he was <a href="https://www.ece.utexas.edu/news/ut-ece-student-andre-esteva-receives-outstanding-scholar-leader-award" target="_blank">Engineering Valedictorian</a>.
-          </p>
-        </div>
-      </div>
-
-      <!-- ==================== Companies ==================== -->
-
-      <div class="row featurette" id="companies">
-        <div class="col-sm-12">
-          <hr>
-          <h1 class="featurette-heading"> Select Companies
-          </h1>
-        </div>
-        <h3 class="centered"> Full list: <a href="https://www.linkedin.com/in/andre-esteva-phd-ab6b2438/" target="_blank">LinkedIn</a></h3>
-        <br>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/artera_logo.svg" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-            Co-founder & CEO, ArteraAI
-          </div>
-          <div class="paper-authors">
-            Artera develops medical AI tests that personalize therapy for cancer patients.
-            These are multi-modal computer vision tests that take digitized histopathology images and prognosticate patient outcomes and predict response to therapy.
-            Artera is in NCCN guidelines, it is reimbursed by Medicare, and is FDA-cleared.
-              </div>
-          <div class="paper-venue">
-            <a href="https://artera.ai" target="_blank">
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <img src="assets/esteva_headshot_urotoday.JPG" alt="Andre Esteva" width="128" height="128">
+  <div>
+    <h1>Andre Esteva</h1>
+    <p>Co-Founder &amp; CEO, ArteraAI</p>
+    <p><a href="https://scholar.google.com/citations?view_op=search_authors&amp;hl=en&amp;mauthors=label:medical_ai" target="_blank" rel="noopener">4th most cited medical AI researcher</a></p>
+    <div class="row"><a href="mailto:andre.esteva@gmail.com">Email</a><a href="in.html" target="_blank" rel="noopener">LinkedIn</a><a href="scholar.html" target="_blank" rel="noopener">Google Scholar</a><a href="https://twitter.com/andreesteva" target="_blank" rel="noopener">Twitter</a></div>
+  </div>
+</header>
+<div class="bio">
+<p>Andre Esteva, PhD, is an entrepreneur and AI scientist. He is Co-Founder &amp; CEO of <a href="https://artera.ai" target="_blank" rel="noopener">ArteraAI</a>, a tech startup whose AI platform helps doctors personalize cancer treatment. ArteraAI was named a <a href="https://time.com/7094698/arterai-multimodal-artificial-intelligence/" target="_blank" rel="noopener">TIME 2024 Best Invention</a> and selected for the World Economic Forum's <a href="https://initiatives.weforum.org/innovator-communities/globalinnovators" target="_blank" rel="noopener">Global Innovators</a>. He was named to the 2025 <a href="https://time.com/collections/time100-health-2025/7279595/andre-esteva/" target="_blank" rel="noopener">TIME100 Health</a> list and has co-founded <a href="https://www.linkedin.com/in/andre-esteva-phd-ab6b2438/" target="_blank" rel="noopener">two venture-backed companies</a> (1 active, 1 <a href="https://www.axios.com/pro/enterprise-software-deals/2026/11/03/salesforce-cresta-software-deals" target="_blank" rel="noopener">exited to Salesforce for $2.7B</a>).</p>
+<p>He earned his PhD in Machine Learning and Computer Vision at Stanford, and graduated with highest honors in Electrical Engineering and Pure Math from UT-Austin, where he was <a href="https://www.ece.utexas.edu/news/ut-ece-student-andre-esteva-receives-outstanding-scholar-leader-award" target="_blank" rel="noopener">Engineering Valedictorian</a>.</p>
+</div>
+<section id="companies">
+<h2>Select companies</h2>
+<article class="co"><img src="assets/artera_logo.svg" alt="ArteraAI logo"><div><h3>Co-founder &amp; CEO, ArteraAI</h3><p>Artera develops medical AI tests that personalize therapy for cancer patients. These are multi-modal computer vision tests that take digitized histopathology images and prognosticate patient outcomes and predict response to therapy. Artera is in NCCN guidelines, it is reimbursed by Medicare, and is FDA-cleared.</p><div class="row"><a href="https://artera.ai" rel="noopener" target="_blank">
               ArteraAI
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/salesforce_logo.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              Head of Medical AI, Salesforce
-              </div>
-          <div class="paper-authors">
-              Salesforce sells their suite of products across the space of enterprises, including healthcare systems, clinics, life sciences companies, etc. Medical AI is embedded into many of its products. Within Salesforce Research, the founding technology of Artera was incubated and eventually spun out.
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.salesforceairesearch.com/" target="_blank">
+            </a></div></div></article>
+<article class="co"><img src="assets/salesforce_logo.png" alt="Salesforce logo"><div><h3>Head of Medical AI, Salesforce</h3><p>Salesforce sells their suite of products across the space of enterprises, including healthcare systems, clinics, life sciences companies, etc. Medical AI is embedded into many of its products. Within Salesforce Research, the founding technology of Artera was incubated and eventually spun out.</p><div class="row"><a href="https://www.salesforceairesearch.com/" rel="noopener" target="_blank">
               Salesforce Research
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/cresta_logo.jpg" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              Co-founder, Cresta (acquired by Salesforce for $2.7B)
-              </div>
-          <div class="paper-authors">
-              Cresta develops generative AI software for contact centers that make customer support and sales agents more effective and productive.
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.cresta.com/" target="_blank">
+            </a></div></div></article>
+<article class="co"><img src="assets/cresta_logo.jpg" alt="Cresta logo"><div><h3>Co-founder, Cresta (acquired by Salesforce for $2.7B)</h3><p>Cresta develops generative AI software for contact centers that make customer support and sales agents more effective and productive.</p><div class="row"><a href="https://www.cresta.com/" rel="noopener" target="_blank">
               Cresta
-            </a>
-            <br>
-            <a href="https://www.axios.com/pro/enterprise-software-deals/2026/11/03/salesforce-cresta-software-deals" target="_blank">
+            </a><a href="https://www.axios.com/pro/enterprise-software-deals/2026/11/03/salesforce-cresta-software-deals" rel="noopener" target="_blank">
               Salesforce Acquires Cresta
-            </a>
-          </div>
-        </div>
-      </div>
-
-
-
-      <!-- ==================== Publications ==================== -->
-
-      <div class="row featurette" id="publications">
-        <div class="col-sm-12">
-          <hr>
-          <h1 class="featurette-heading">Select Publications
-          </h1>
-        </div>
-        <h3 class="centered"> Full list: <a href="http://andreesteva.com/scholar.html" target="_blank">Google Scholar</a></h3>
-        <br>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/lancet-digital-health-logo.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-            External validation of a digital pathology-based multimodal artificial intelligence-derived prognostic model in patients with advanced prostate cancer starting long-term androgen deprivation therapy: a post-hoc ancillary biomarker study of four phase 3 randomised controlled trials of the STAMPEDE platform protocol
-          </div>
-          <div class="paper-authors">
-            Charles T A Parker, MB BCh, Larissa Mendes, PhD, Vinnie Y T Liu, MSc, Emily Grist, PhD, Songwan Joun, MSc, Rikiya Yamashita, MD PhD, Akinori Mitani, MD PhD, Emmalyn Chen, PhD, Marina A Parry, PhD, Ashwin Sachdeva, PhD, Laura Murphy, PhD, Huei-Chung Huang, MA, Jacqueline Griffin, PhD, Douwe van der Wal, MSc, Tamara Todorovic, MPH, Sharanpreet Lall, BSc, Sara Santos Vidal, MSc, Miriam Goncalves, BSc, Suparna Thakali, BSc, Anna Wingate, MSc, Leila Zakka, PhD, Mick Brown, PhD, Daniel Wetterskog, PhD, Claire L Amos, PhD, Nafisah B Atako, MSc, Prof Robert J Jones, PhD, William R Cross, PhD, Prof Silke Gillessen, MD, Prof Chris C Parker, MD, STAMPEDE collaborators, Prof Daniel M Berney, FRCPath, Prof Phuoc T Tran, MD PhD, Prof Daniel E Spratt, MD, Prof Matthew R Sydes, MSc, Prof Mahesh K B Parmar, DPhil, Prof Noel W Clarke, ChM, Prof Louise C Brown, PhD, Prof Felix Y Feng, MD, <strong>Andre Esteva, PhD</strong>, Prof Nicholas D James, PhD, Prof Gerhardt Attard, PhD
-          </div>
-          <div class="paper-venue">
-            <a href="https://www.thelancet.com/journals/landig/article/PIIS2589-7500(25)00067-6/fulltext" target="_blank">
-              The Lancet Digital Health, July 2025
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/time.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-            How AI Can Help Alleviate the Stress of a Cancer Diagnosis
-              </div>
-          <div class="paper-authors">
-            Andre Esteva, C. at Simba
-              </div>
-          <div class="paper-venue">
-            <a href="https://time.com/6995839/ai-stress-cancer-diagnosis-essay/" target="_blank">
-              TIME, July 2024
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/time.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-            How AI Can Make Cancer Treatment More Equitable
-              </div>
-          <div class="paper-authors">
-            Andre Esteva
-              </div>
-          <div class="paper-venue">
-            <a href="https://time.com/6325485/ai-cancer-moonshot/" target="_blank">
-              TIME, October 2023
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/nejm-e_logo.svg" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              Artificial Intelligence Predictive Model for Hormone Therapy Use in Prostate Cancer
-              </div>
-          <div class="paper-authors">
-              Daniel E Spratt, Siyi Tang, Yilun Sun, Huei-Chung Huang, Emmalyn Chen, Osama Mohamad, Andrew J Armstrong, Jonathan D Tward, Paul L Nguyen, Joshua M Lang, Jingbin Zhang, Akinori Mitani, Jeffry P Simko, Sandy DeVries, Douwe van der Wal, Hans Pinckaers, Jedidiah M Monson, Holly A Campbell, James Wallace, Michelle J Ferguson, Jean-Paul Bahary, Edward M Schaeffer, Howard M Sandler, Phuoc T Tran, Joseph P Rodgers, <strong>Andre Esteva</strong>, Rikiya Yamashita, Felix Y Feng
-              </div>
-          <div class="paper-venue">
-            <a href="https://evidence.nejm.org/doi/full/10.1056/EVIDoa2300023" target="_blank">
-              New England Journal of Medicine (Evidence), July 2023
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/nature_med_logo.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              Reporting guideline for the early-stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI
-              </div>
-          <div class="paper-authors">
-              Baptiste Vasey, Myura Nagendran, Bruce Campbell, David A. Clifton, Gary S. Collins, Spiros Denaxas, Alastair K. Denniston, Livia Faes, Bart Geerts, Mudathir Ibrahim, Xiaoxuan Liu, Bilal A. Mateen, Piyush Mathur, Melissa D. McCradden, Lauren Morgan, Johan Ordish, Campbell Rogers, Suchi Saria, Daniel S. W. Ting, Peter Watkinson, Wim Weber, Peter Wheatstone, Peter McCulloch & the <strong>DECIDE-AI expert group</strong>
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.nature.com/articles/s41591-022-01772-9" target="_blank">
-              Nature Medicine, May 2022
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/nature_dm_prostate.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              Prostate cancer therapy personalization via multi-modal deep learning on randomized phase III clinical trials
-              </div>
-          <div class="paper-authors">
-            <strong>Andre Esteva</strong>, Jean Feng, Douwe van der Wal, Shih-Cheng Huang, Jeffry P. Simko, Sandy DeVries, Emmalyn Chen, Edward M. Schaeffer, Todd M. Morgan, Yilun Sun, Amirata Ghorbani, Nikhil Naik, Dhruv Nathawani, Richard Socher, Jeff M. Michalski, Mack Roach III, Thomas M. Pisansky, Jedidiah M. Monson, Farah Naz, James Wallace, Michelle J. Ferguson, Jean-Paul Bahary, James Zou, Matthew Lungren, Serena Yeung, Ashley E. Ross, NRG Prostate Cancer AI Consortium, Howard M. Sandler, Phuoc T. Tran, Daniel E. Spratt, Stephanie Pugh, Felix Y. Feng & Osama Mohamad
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.nature.com/articles/s41746-022-00613-w" target="_blank">
-              Nature Digital Medicine, June 2022
-            </a>
-            <br>
-            <a href="https://www.nature.com/articles/s41746-022-00613-w/metrics" target="_blank">
-              1st most read Nature DM paper of a similar age
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/nature_med_logo.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              A quality assessment tool for artificial intelligence-centered diagnostic test accuracy studies: QUADAS-AI
-              </div>
-          <div class="paper-authors">
-            Viknesh Sounderajah, Hutan Ashrafian, Sherri Rose, Nigam H Shah, Marzyeh Ghassemi, Robert Golub, Charles E Kahn, <strong>Andre Esteva</strong>, Alan Karthikesalingam, Bilal Mateen, Dale Webster, Dan Milea, Daniel Ting, Darren Treanor, Dominic Cushnan, Dominic King, Duncan McPherson, Ben Glocker, Felix Greaves, Leanne Harling, Johan Ordish, Jérémie F Cohen, Jon Deeks, Mariska Leeflang, Matthew Diamond, Matthew DF McInnes, Melissa McCradden, Michael D Abràmoff, Pasha Normahani, Sheraz R Markar, Stephanie Chang, Xiaoxuan Liu, Susan Mallett, Shravya Shetty, Alastair Denniston, Gary S Collins, David Moher, Penny Whiting, Patrick M Bossuyt, Ara Darzi
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.nature.com/articles/s41591-021-01517-0" target="_blank">
-              Nature Medicine, October 2021
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/nature_dm_hali.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              Biological data annotation via a human-augmenting AI-based labeling system
-              </div>
-          <div class="paper-authors">
-            Douwe van der Wal, Iny Jhun, Israa Laklouk, Jeff Nirschl, Lara Richer, Rebecca Rojansky, Talent Theparee, Joshua Wheeler, Jörg Sander, Felix Feng, Osama Mohamad, Silvio Savarese, Richard Socher, <strong>Andre Esteva</strong>
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.nature.com/articles/s41746-021-00520-6" target="_blank">
-              Nature Digital Medicine, October 2021
-            </a>
-            <br>
-            <a href="https://www.psychologytoday.com/us/blog/the-future-brain/202110/ai-helps-humans-annotate-biological-data-in-real-time" target="_blank">
-              Psychology Today
-            </a>
-            <br>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/covid_search_graphic.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              CO-Search: COVID-19 Information Retrieval with Semantic Search, Question Answering, and Abstractive Summarization
-              </div>
-          <div class="paper-authors">
-            <strong>Andre Esteva</strong>, Anuprit Kale, Romain Paulus, Kazuma Hashimoto, Wenpeng Yin, Dragomir Radev, Richard Socher
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.nature.com/articles/s41746-021-00437-0" target="_blank">
-              Nature Digital Medicine, April 2021
-            </a>
-            <br>
-            <a href="assets/covid_search.pdf" target="_blank">
-              PDF
-            </a>
-            <br>
-            <a href="https://sfr-med.com/search" target="_blank">
-              Demo: Search Engine
-            </a>
-            <br>
-            <a href="https://castorini.github.io/TREC-COVID/round5/" target="_blank">
-              Leaderboard
-            </a>
-            <br>
-            Selected Press:
-            <ul>
-              <li>
-            <a href="https://www.forbes.com/sites/gilpress/2020/06/18/creating-planet-data-to-fight-covid-19-and-future-healthcare-emergencies/#1cb0d7046e24" target="_blank">
-              Forbes
-            </a>
-              </li>
-              <li>
-            <a href="https://www.techrepublic.com/article/salesforce-research-develops-covid-19-search-engine/" target="_blank">
-              TechRepublic
-            </a>
-              </li>
-              <li>
-            <a href="https://www.datanami.com/2020/06/19/salesforce-launches-covid-19-search-to-sift-through-pandemic-studies/" target="_blank">
-              Datanami
-            </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/npj_digital_med_cv_review.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              Deep learning-enabled medical computer vision
-              </div>
-          <div class="paper-authors">
-            <strong>Andre Esteva</strong>, Katherine Chou, Serena Yeung, Nikhil Naik, Ali Madani, Ali Mottaghi, Yun Liu, Eric Topol, Jeff Dean & Richard Socher
-              <br>
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.nature.com/articles/s41746-020-00376-2/metrics" target="_blank">
-              Nature Digital Medicine, January 2021
-            </a>
-            <br>
-            <a href="https://www.nature.com/articles/s41746-020-00376-2/metrics" target="_blank">
-              3rd most read Nature DM paper of a similar age
-            </a>
-            <br>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/ncomms_breast_cancer.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              Deep learning-enabled breast cancer hormonal receptor status determination from base-level H&E stains.
-              </div>
-          <div class="paper-authors">
-            Nikhil Naik, Ali Madani, <strong>Andre Esteva</strong>, Nitish Keskar, Michael Press, Dan Ruderman, David Agus, Richard Socher
-              <br>
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.nature.com/articles/s41467-020-19334-3" target="_blank">
-              Nature Communications, November 2020
-            </a>
-            <br>
-            <a href="https://venturebeat.com/2020/12/10/salesforce-claims-its-ai-can-spot-signs-of-breast-cancer-with-92-accuracy/" target="_blank">
-              VentureBeat Article
-            </a>
-            <br>
-            <a href="https://blog.einstein.ai/receptornet/" target="_blank">
-              Blog Post
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/npj_dm_logo.jpeg" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              Best practices for authors of healthcare-related artificial intelligence manuscripts
-              </div>
-          <div class="paper-authors">
-            Sujay Kakarmath, <strong>Andre Esteva</strong>, Rima Arnaout, Hugh Harvey, Santosh Kumar, Evan Muse, Feng Dong, Leia Wedlund & Joseph Kvedar
-              <br>
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.nature.com/articles/s41746-020-00336-w" target="_blank">
-              Nature Digital Medicine, October 2020
-            </a>
-            <br>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <a href="https://www.nature.com/nm/volumes/26/issues/9", target="_blank">
-              <img src="assets/nature_med_cover.png" width="100%"></img>
-            </a>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-            1. Reporting guidelines for clinical trial reports for interventions involving artificial intelligence: the CONSORT-AI extension
-              </div>
-          <div class="paper-title">
-            2. Guidelines for clinical trial protocols for interventions involving artificial intelligence: the SPIRIT-AI Extension
-              </div>
-          <div class="paper-authors">
-            Xiaoxuan Liu, Samantha Cruz Rivera, David Moher, Melanie J. Calvert, Alastair K. Denniston Aaron Y. Lee, Adrian Jonas,
-            An-Wen Chan, Ara Darzi, Christopher Holmes, Christopher Yau, Hutan Ashrafian, Jonathan J. Deeks, Lavinia Ferrante di Ruffano, Livia Faes, Pearse A. Keane, Sebastian J. Vollmer,
-            <strong> Andre Esteva </strong>,
-            Andrew L. Beam, An-Wen Chan, Maria Beatrice Panico, Cecilia S. Lee, Charlotte Haug, Christopher J. Kelly, Christopher Yau, Cynthia Mulrow, Cyrus Espinoza, John Fletcher, David Moher, Dina Paltoo, Elaine Manna, Gary Price, Gary S. Collins, Hugh Harvey, James Matcham, Joao Monteiro, M. Khair ElZarrad, Lavinia Ferrante di Ruffano, Luke Oakden-Rayner, Melanie J. Calvert, Melissa McCradden, Pearse A. Keane, Richard Savage, Robert Golub, Rupa Sarkar & Samuel Rowley
-              </div>
-          <div class="paper-venue">
-            Article Venues:
-            <ul>
-              <li>
-            Nature Medicine:
-            <a href="https://www.nature.com/articles/s41591-020-1034-x" target="_blank">
-              CONSORT-AI,
-            </a>
-            <a href="https://www.nature.com/articles/s41591-020-1037-7" target="_blank">
-              SPIRIT-AI
-            </a>
-              </li>
-              <li>
-            The Lancet Digital Health:
-            <a href="http://www.thelancet.com/journals/landig/article/PIIS2589-7500(20)30218-1/fulltext" target="_blank">
-              CONSORT-AI,
-            </a>
-            <a href="https://www.thelancet.com/journals/landig/article/PIIS2589-7500(20)30219-3/fulltext" target="_blank">
-              SPIRIT-AI
-            </a>
-              </li>
-              <li>
-            The British Medical Journal (BMJ):
-            <a href="https://www.bmj.com/content/370/bmj.m3164" target="_blank">
-              CONSORT-AI,
-            </a>
-            <a href="https://www.bmj.com/content/370/bmj.m3210" target="_blank">
-              SPIRIT-AI
-            </a>
-              </li>
-            </ul>
-            Selected Press:
-            <ul>
-              <li>
-            <a href="https://www.theguardian.com/technology/2020/sep/09/ai-standards-launched-help-tackle-problem-overhyped-studies-artificial-intelligence" target="_blank">
-              The Guardian
-            </a>
-              </li>
-              <li>
-            <a href="https://www.technologyreview.com/2020/09/11/1008335/new-standards-for-ai-clinical-trials-will-help-spot-snake-oil-and-hype/" target="_blank">
-              MIT Tech Review
-            </a>
-              </li>
-            </ul>
-            Awards:
-            <ul>
-              <li><a href="https://www.nature.com/articles/s41591-020-01147-y" target="_blank">Notable Advances of 2020, Nature Medicine</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/nature_bme_logo3.png" width="100%"></img>
-            <img src="assets/smart_toilet_graphic.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              A mountable toilet system for personalized health monitoring
-              </div>
-          <div class="paper-authors">
-            Seung-min Park, Daeyoun D. Won, Brian J. Lee, Diego Escobedo,
-            <strong>Andre Esteva</strong>, Amin Aalipour, T. Jessie Ge,
-            Jung Ha Kim, Susie Suh, Elliot H. Choi, Alexander X. Lozano,
-            Chengyang Yao, Sunil Bodapati, Friso B. Achterberg, Jeesu Kim,
-            Hwan Park, Youngjae Choi, Woo Jin Kim, Jung Ho Yu, Alexander M. Bhatt,
-            Jong Kyun Lee, Ryan Spitler, Shan X. Wang & Sanjiv S. Gambhir
-              <br>
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.nature.com/articles/s41551-020-0534-9#auth-23" target="_blank">
-              Nature Biomedical Engineering, April 2020
-            </a>
-            <br>
-            <a href="https://www.nature.com/articles/s41551-020-0534-9/metrics" target="_blank">
-              Article Metrics
-            </a>
-            <ul>
-              <li>Ranked #1 amongst all Nature BME papers</li>
-              <li>Covered by over 100 news outlets</li>
-              <li>Tweeted over 15,000 times</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/lancet_logo2.jpg" width="100%"></img>
-            <img src="assets/lancet_skin_graphic.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              Can skin cancer diagnosis be transformed by AI?
-              </div>
-          <div class="paper-authors">
-            <strong>Andre Esteva</strong>,
-            Eric Topol
-              <br>
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(19)32726-6/fulltext" target="_blank">
-              The Lancet, November 2019
-            </a>
-            <br>
-            <a href="assets/esteva_topol_lancet_2019.pdf" target="_blank">
-              PDF
-            </a>
-              </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <a href="https://www.nature.com/nm/volumes/25/issues/1" target="_blank">
-              <img src="assets/nature_medicine.png" width="100%"></img>
-            </a>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              A Guide to Deep Learning in Healthcare
-              </div>
-          <div class="paper-authors">
-            <strong>Andre Esteva<sup>*</sup></strong>, Alexandre Robicquet<sup>*</sup>,
-            Bharath Ramsundar<sup>#</sup>, Volodymr Kuleshov<sup>#</sup>, Katherine Chou<sup>#</sup>, Mark DePristo<sup>#</sup>,
-            Claire Cui<sup>†</sup>, Greg Corrado<sup>†</sup>, Sebastian Thrun<sup>†</sup>,
-            Jeff Dean
-              <br>
-              <sup>*</sup>equal contribution authors<br>
-              <sup>#</sup>equal contribution authors<br>
-              <sup>†</sup>equal contribution authors<br>
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.nature.com/articles/s41591-018-0316-z" target="_blank">
-              Nature Medicine, January 2019
-            </a>
-            <br>
-            <a href="https://rdcu.be/bfKRc" target="_blank">
-              Open-source PDF
-            </a>
-            <br>
-            <a href="https://www.nature.com/articles/s41591-018-0316-z/metrics" target="_blank">
-              Article Metrics
-            </a>
-            <ul>
-              <li>Ranked #8 amongst all Nature Medicine papers of a similar age</li>
-              <li>Covered by 5 news outlets</li>
-              <li>Tweeted over 600 times</li>
-            </ul>
-              </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/cell_logo.png" width="100%"></img>
-            <img src="assets/cell_graphical_abstract.png" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              In Silico Labeling: Predicting Fluorescent Labels in Unlabeled Images
-              </div>
-          <div class="paper-authors">
-              Eric Christiansen*, Samuel Yang, Dale Ando<sup>#</sup>, Ashkan Javaherian<sup>#</sup>, Gaia Skibinski<sup>#</sup>,
-              Scott Lipnick,<sup>#</sup>, Elliot Mount<sup>†</sup>, Alison O’Neil<sup>†</sup>, Kevan Shah<sup>†</sup>, Alicia K. Lee<sup>†</sup>, Piyush Goyal<sup>†</sup>,
-              Liam Fedus<sup>†</sup>, Ryan Poplin<sup>†</sup>, <strong>Andre Esteva</strong>, Lee Rubin, Philip Nelson*, Steven Finkbeiner*
-              <br>
-              <sup>#</sup>These authors made comparable contributions<br>
-              <sup>†</sup>These authors made comparable contributions
-              </div>
-          <div class="paper-venue">
-            <a href="https://www.cell.com/cell/fulltext/S0092-8674(18)30364-7" target="_blank">
-              Cell, April 2018
-            </a>
-            <br>
-            <a href="assets/cell_article.pdf" target="_blank">
-              PDF
-            </a>
-            <br>
-            <a href="https://plu.mx/plum/a/?doi=10.1016/j.cell.2018.03.040&theme=plum-jbs-theme&hideUsage=true" target="_blank">
-              Article Metrics
-            </a>
-            <ul>
-              <li>Covered by 8 news outlets</li>
-              <li>Tweeted over 600 times</li>
-            </ul>
-              </div>
-        </div>
-      </div>
-
-      <div class="row featurette">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <img src="assets/stanford_ai_logo.jpg" width="100%"></img>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              Artificial Intelligence in Healthcare and Medicine: <i>Enhancing the Expert</i>
-              </div>
-          <div class="paper-authors">
-              <strong>Andre Esteva</strong>
-              <br>
-              PhD Thesis
-              </div>
-          <div class="paper-venue">
-            <a href="https://searchworks.stanford.edu/view/12362537" target="_blank">
-              Stanford Archive - Winter Quarter 2018
-            </a>
-            <br>
-            <a href="assets/phd_thesis.pdf" target="_blank">
-              PDF
-            </a>
-            </div>
-        </div>
-      </div>
-
-       <div class="row featurette" id="nature-paper">
-        <div class="col-xs-3">
-          <div class="paper-image">
-            <a href="http://cs.stanford.edu/people/esteva/nature" target="_blank">
-              <!--              <img src="http://cs.stanford.edu/people/esteva/nature/img/nature.png" width="100%"></img> -->
-              <img src="assets/nature-cover.jpg" width="100%"></img>
-            </a>
-          </div>
-        </div>
-        <div class="col-xs-9">
-          <div class="paper-title">
-              Dermatologist-level Classification of Skin Cancer with Deep Neural Networks
-              </div>
-          <div class="paper-authors">
-              <strong> Andre Esteva</strong>*, Brett Kuprel*, Rob Novoa, Justin Ko, Susan M. Swetter, Helen Blau, Sebastian Thrun
-              <br>
-              *equal contribution authors
-              </div>
-          <div class="paper-venue">
-            <a href="http://www.nature.com/doifinder/10.1038/nature21056" target="_blank">
-              Nature Letter, January 2017
-            </a>
-            <br>
-            <a href="http://www.nature.com/doifinder/10.1038/nature21492" target="_blank">
-              Nature News and Views
-            </a>
-            <br>
-            <a href="https://www.youtube.com/watch?v=IvmLEq9piJ4" target="_blank">
-              Nature Video (YouTube)
-            </a>
-            <br>
-            <a href="http://www.nature.com/nrc/journal/vaop/ncurrent/full/nrc.2017.10.html" target="_blank">
-              Nature Reviews Cancer
-            </a>
-            <br>
-            <a href="assets/nature_skincancer.pdf" target="_blank">
-              PDF
-            </a>
-            <br>
-            <a href="https://www.nature.com/articles/nature21056/metrics" target="_blank">
-              Article Metrics
-            </a>
-            <ul>
-              <li>Ranked #4 amongst all Nature papers of a similar age</li>
-              <li>Covered by over 200 news outlets</li>
-              <li>Tweeted over 2,000 times</li>
-            </ul>
-            Awards
-            <ul>
-              <li><a href="https://www.nature.com/immersive/d42859-020-00083-8/index.html" target="_blank">Milestones in Cancer over 20 years, Nature</a></li>
-            </ul>
-              </div>
-        </div>
-      </div>
-
-
-    </div><!-- /.container -->
-
-
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
-    <script src="https://netdna.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
-    <!-- Just to make our placeholder images work. Don't actually copy the next line! -->
-    <!-- // <script src="../../assets/js/vendor/holder.js"></script> -->
-    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
-    <!-- // <script src="../../assets/js/ie10-viewport-bug-workaround.js"></script> -->
-  </body>
+            </a></div></div></article>
+</section>
+<section id="publications">
+<div class="head"><h2>Select publications</h2><a href="scholar.html" target="_blank" rel="noopener">Full list on Google Scholar</a></div>
+<figure class="cites">
+<div class="h"><span>32</span>h-index</div>
+<div class="plot"><p>Citations per year</p><ul><li tabindex="0" aria-label="2017: 405 citations"><span class="bar" style="height:3.2px"><b>405</b></span><span class="yr"><i>20</i>17</span></li><li tabindex="0" aria-label="2018: 1,232 citations"><span class="bar" style="height:9.9px"><b>1,232</b></span><span class="yr"><i>20</i>18</span></li><li tabindex="0" aria-label="2019: 2,004 citations"><span class="bar" style="height:16.1px"><b>2,004</b></span><span class="yr"><i>20</i>19</span></li><li tabindex="0" aria-label="2020: 2,693 citations"><span class="bar" style="height:21.6px"><b>2,693</b></span><span class="yr"><i>20</i>20</span></li><li tabindex="0" aria-label="2021: 3,578 citations"><span class="bar" style="height:28.7px"><b>3,578</b></span><span class="yr"><i>20</i>21</span></li><li tabindex="0" aria-label="2022: 3,719 citations"><span class="bar" style="height:29.8px"><b>3,719</b></span><span class="yr"><i>20</i>22</span></li><li tabindex="0" aria-label="2023: 4,409 citations"><span class="bar" style="height:35.3px"><b>4,409</b></span><span class="yr"><i>20</i>23</span></li><li tabindex="0" aria-label="2024: 5,382 citations"><span class="bar" style="height:43.1px"><b>5,382</b></span><span class="yr"><i>20</i>24</span></li><li tabindex="0" aria-label="2025: 8,220 citations"><span class="bar" style="height:65.9px"><b>8,220</b></span><span class="yr"><i>20</i>25</span></li><li tabindex="0" aria-label="2026: 11,980 citations so far"><span class="bar" style="height:96.0px"><b>11,980</b></span><span class="yr"><i>20</i>26</span></li></ul></div>
+<figcaption>Google Scholar, November 28, 2026. The 2026 bar is the year to date.</figcaption>
+</figure>
+<div class="year"><h3>2026</h3><div class="items"><article class="pub"><h4><a href="https://doi.org/10.1016/j.eururo.2025.12.007" target="_blank" rel="noopener">Development and Validation of a Multimodal Artificial Intelligence-derived Digital Pathology-based Biomarker Predicting Metastasis Among Patients with Biochemical Recurrence After Radical Prostatectomy in NRG/RTOG Trials</a></h4><p class="venue">European Urology, November 2026</p><details><summary>Authors and links</summary><div class="more"><div>Todd M Morgan, Yi Ren, Siyi Tang, Wouter Zwerink, Emmalyn Chen, Akinori Mitani, Huei-Chung Huang, Jeffry P Simko, Sandy DeVries, Alan Pollack, Derek Wilke, André-Guy Martin, Alexander G Balogh, Jeff M Michalski, Michael J Greenberg, Jason A Efstathiou, Jean-Paul Bahary, Ashley E Ross, <strong>Andre Esteva</strong>, Trevor J Royce, Paul L Nguyen, Karen E Hoffman, Howard M Sandler, Phuoc T Tran, Stephanie L Pugh, Felix Y Feng, Daniel E Spratt</div><div class="links"><a href="https://doi.org/10.1016/j.eururo.2025.12.007" target="_blank" rel="noopener">European Urology, November 2026</a><br><a href="https://doi.org/10.1016/j.eururo.2026.02.015" target="_blank" rel="noopener">Corrigendum</a></div></div></details></article>
+<article class="pub"><h4><a href="https://doi.org/10.1016/j.annonc.2026.05.708" target="_blank" rel="noopener">Multimodal artificial intelligence prediction of abiraterone efficacy in two STAMPEDE phase III trials of nonmetastatic very high-risk prostate cancer</a></h4><p class="venue">Annals of Oncology, October 2026</p><details><summary>Authors and links</summary><div class="more"><div>C T A Parker, H-C Huang, E Grist, L Mendes, R Yamashita, D Croucher, A Sachdeva, L Murphy, V Y T Liu, S Santos Vidal, T Todorovic, S Lall, M Goncalves, S Thakali, A Wingate, L Zakka, D Wetterskog, K Nowakowska, C L Amos, D M Berney, P T Tran, D E Spratt, M R Sydes, L C Brown, S G Zhao, P Nguyen, N W Clarke, C J Sweeney, E L Stewart, M K B Parmar, <strong>A Esteva</strong>, N D James, G Attard, STAMPEDE Collaborators</div><div class="links"><a href="https://doi.org/10.1016/j.annonc.2026.05.708" target="_blank" rel="noopener">Annals of Oncology, October 2026</a></div></div></details></article></div></div>
+<div class="year"><h3>2025</h3><div class="items"><article class="pub"><h4><a href="https://doi.org/10.1200/JCO.24.00365" target="_blank" rel="noopener">Development and Validation of an Artificial Intelligence Digital Pathology Biomarker to Predict Benefit of Long-Term Hormonal Therapy and Radiotherapy in Men With High-Risk Prostate Cancer Across Multiple Phase III Trials</a></h4><p class="venue">Journal of Clinical Oncology, November 2025</p><details><summary>Authors and links</summary><div class="more"><div>Andrew J Armstrong, Vinnie Y T Liu, Ramprasaath R Selvaraju, Emmalyn Chen, Jeffry P Simko, Sandy DeVries, Oliver Sartor, Howard M Sandler, Osama Mohamad, Huei-Chung Huang, Jacqueline Griffin, Rikiya Yamashita, <strong>Andre Esteva</strong>, Phuoc T Tran, Daniel E Spratt, John Hi Carson, Christopher Peters, Elizabeth Gore, Steve P Lee, Jedidiah M Monson, Mark E Augspurger, Ali El-Gayed, Joseph P Rodgers, Rana McKay, Todd Morgan, Felix Y Feng, Paul L Nguyen</div><div class="links"><a href="https://doi.org/10.1200/JCO.24.00365" target="_blank" rel="noopener">Journal of Clinical Oncology, November 2025</a></div></div></details></article>
+<article class="pub"><h4><a href="https://www.thelancet.com/journals/landig/article/PIIS2589-7500(25)00067-6/fulltext" target="_blank" rel="noopener">External validation of a digital pathology-based multimodal artificial intelligence-derived prognostic model in patients with advanced prostate cancer starting long-term androgen deprivation therapy: a post-hoc ancillary biomarker study of four phase 3 randomised controlled trials of the STAMPEDE platform protocol</a></h4><p class="venue">The Lancet Digital Health, July 2025</p><details><summary>Authors and links</summary><div class="more"><div>Charles T A Parker, MB BCh, Larissa Mendes, PhD, Vinnie Y T Liu, MSc, Emily Grist, PhD, Songwan Joun, MSc, Rikiya Yamashita, MD PhD, Akinori Mitani, MD PhD, Emmalyn Chen, PhD, Marina A Parry, PhD, Ashwin Sachdeva, PhD, Laura Murphy, PhD, Huei-Chung Huang, MA, Jacqueline Griffin, PhD, Douwe van der Wal, MSc, Tamara Todorovic, MPH, Sharanpreet Lall, BSc, Sara Santos Vidal, MSc, Miriam Goncalves, BSc, Suparna Thakali, BSc, Anna Wingate, MSc, Leila Zakka, PhD, Mick Brown, PhD, Daniel Wetterskog, PhD, Claire L Amos, PhD, Nafisah B Atako, MSc, Prof Robert J Jones, PhD, William R Cross, PhD, Prof Silke Gillessen, MD, Prof Chris C Parker, MD, STAMPEDE collaborators, Prof Daniel M Berney, FRCPath, Prof Phuoc T Tran, MD PhD, Prof Daniel E Spratt, MD, Prof Matthew R Sydes, MSc, Prof Mahesh K B Parmar, DPhil, Prof Noel W Clarke, ChM, Prof Louise C Brown, PhD, Prof Felix Y Feng, MD, <strong>Andre Esteva, PhD</strong>, Prof Nicholas D James, PhD, Prof Gerhardt Attard, PhD</div><div class="links"><a href="https://www.thelancet.com/journals/landig/article/PIIS2589-7500(25)00067-6/fulltext" rel="noopener" target="_blank"> The Lancet Digital Health, July 2025 </a></div></div></details></article>
+<article class="pub"><h4><a href="https://doi.org/10.1158/1078-0432.CCR-24-3656" target="_blank" rel="noopener">Validation of a Digital Pathology-Based Multimodal Artificial Intelligence Biomarker in a Prospective, Real-World Prostate Cancer Cohort Treated with Prostatectomy</a></h4><p class="venue">Clinical Cancer Research, April 2025</p><details><summary>Authors and links</summary><div class="more"><div>Anders Bjartell, Agnieszka Krzyzanowska, Vinnie Y T Liu, Meghan Tierney, Trevor J Royce, Martin Sjöström, Marisol Macarena Palominos-Rivera, Emmalyn Chen, Alexandra Kraft, <strong>Andre Esteva</strong>, Felix Y Feng</div><div class="links"><a href="https://doi.org/10.1158/1078-0432.CCR-24-3656" target="_blank" rel="noopener">Clinical Cancer Research, April 2025</a></div></div></details></article></div></div>
+<div class="year"><h3>2024</h3><div class="items"><article class="pub"><h4><a href="https://time.com/6995839/ai-stress-cancer-diagnosis-essay/" target="_blank" rel="noopener">How AI Can Help Alleviate the Stress of a Cancer Diagnosis</a></h4><p class="venue">TIME, July 2024</p><details><summary>Authors and links</summary><div class="more"><div>Andre Esteva, C. at Simba</div><div class="links"><a href="https://time.com/6995839/ai-stress-cancer-diagnosis-essay/" rel="noopener" target="_blank"> TIME, July 2024 </a></div></div></details></article></div></div>
+<div class="year"><h3>2023</h3><div class="items"><article class="pub"><h4><a href="https://time.com/6325485/ai-cancer-moonshot/" target="_blank" rel="noopener">How AI Can Make Cancer Treatment More Equitable</a></h4><p class="venue">TIME, October 2023</p><details><summary>Authors and links</summary><div class="more"><div>Andre Esteva</div><div class="links"><a href="https://time.com/6325485/ai-cancer-moonshot/" rel="noopener" target="_blank"> TIME, October 2023 </a></div></div></details></article>
+<article class="pub"><h4><a href="https://evidence.nejm.org/doi/full/10.1056/EVIDoa2300023" target="_blank" rel="noopener">Artificial Intelligence Predictive Model for Hormone Therapy Use in Prostate Cancer</a></h4><p class="venue">New England Journal of Medicine (Evidence), July 2023</p><details><summary>Authors and links</summary><div class="more"><div>Daniel E Spratt, Siyi Tang, Yilun Sun, Huei-Chung Huang, Emmalyn Chen, Osama Mohamad, Andrew J Armstrong, Jonathan D Tward, Paul L Nguyen, Joshua M Lang, Jingbin Zhang, Akinori Mitani, Jeffry P Simko, Sandy DeVries, Douwe van der Wal, Hans Pinckaers, Jedidiah M Monson, Holly A Campbell, James Wallace, Michelle J Ferguson, Jean-Paul Bahary, Edward M Schaeffer, Howard M Sandler, Phuoc T Tran, Joseph P Rodgers, <strong>Andre Esteva</strong>, Rikiya Yamashita, Felix Y Feng</div><div class="links"><a href="https://evidence.nejm.org/doi/full/10.1056/EVIDoa2300023" rel="noopener" target="_blank"> New England Journal of Medicine (Evidence), July 2023 </a></div></div></details></article></div></div>
+<div class="year"><h3>2022</h3><div class="items"><article class="pub"><h4><a href="https://www.nature.com/articles/s41591-022-01772-9" target="_blank" rel="noopener">Reporting guideline for the early-stage clinical evaluation of decision support systems driven by artificial intelligence: DECIDE-AI</a></h4><p class="venue">Nature Medicine, May 2022</p><details><summary>Authors and links</summary><div class="more"><div>Baptiste Vasey, Myura Nagendran, Bruce Campbell, David A. Clifton, Gary S. Collins, Spiros Denaxas, Alastair K. Denniston, Livia Faes, Bart Geerts, Mudathir Ibrahim, Xiaoxuan Liu, Bilal A. Mateen, Piyush Mathur, Melissa D. McCradden, Lauren Morgan, Johan Ordish, Campbell Rogers, Suchi Saria, Daniel S. W. Ting, Peter Watkinson, Wim Weber, Peter Wheatstone, Peter McCulloch &amp; the <strong>DECIDE-AI expert group</strong></div><div class="links"><a href="https://www.nature.com/articles/s41591-022-01772-9" rel="noopener" target="_blank"> Nature Medicine, May 2022 </a><br><a href="https://www.bmj.com/content/377/bmj-2022-070904" target="_blank" rel="noopener">The BMJ, May 2022</a></div></div></details></article>
+<article class="pub"><h4><a href="https://www.nature.com/articles/s41746-022-00613-w" target="_blank" rel="noopener">Prostate cancer therapy personalization via multi-modal deep learning on randomized phase III clinical trials</a></h4><p class="venue">Nature Digital Medicine, June 2022</p><details><summary>Authors and links</summary><div class="more"><div><strong>Andre Esteva</strong>, Jean Feng, Douwe van der Wal, Shih-Cheng Huang, Jeffry P. Simko, Sandy DeVries, Emmalyn Chen, Edward M. Schaeffer, Todd M. Morgan, Yilun Sun, Amirata Ghorbani, Nikhil Naik, Dhruv Nathawani, Richard Socher, Jeff M. Michalski, Mack Roach III, Thomas M. Pisansky, Jedidiah M. Monson, Farah Naz, James Wallace, Michelle J. Ferguson, Jean-Paul Bahary, James Zou, Matthew Lungren, Serena Yeung, Ashley E. Ross, NRG Prostate Cancer AI Consortium, Howard M. Sandler, Phuoc T. Tran, Daniel E. Spratt, Stephanie Pugh, Felix Y. Feng &amp; Osama Mohamad</div><div class="links"><a href="https://www.nature.com/articles/s41746-022-00613-w" rel="noopener" target="_blank"> Nature Digital Medicine, June 2022 </a> <br/> <a href="https://www.nature.com/articles/s41746-022-00613-w/metrics" rel="noopener" target="_blank"> 1st most read Nature DM paper of a similar age </a></div></div></details></article></div></div>
+<div class="year"><h3>2021</h3><div class="items"><article class="pub"><h4><a href="https://www.nature.com/articles/s41591-021-01517-0" target="_blank" rel="noopener">A quality assessment tool for artificial intelligence-centered diagnostic test accuracy studies: QUADAS-AI</a></h4><p class="venue">Nature Medicine, October 2021</p><details><summary>Authors and links</summary><div class="more"><div>Viknesh Sounderajah, Hutan Ashrafian, Sherri Rose, Nigam H Shah, Marzyeh Ghassemi, Robert Golub, Charles E Kahn, <strong>Andre Esteva</strong>, Alan Karthikesalingam, Bilal Mateen, Dale Webster, Dan Milea, Daniel Ting, Darren Treanor, Dominic Cushnan, Dominic King, Duncan McPherson, Ben Glocker, Felix Greaves, Leanne Harling, Johan Ordish, Jérémie F Cohen, Jon Deeks, Mariska Leeflang, Matthew Diamond, Matthew DF McInnes, Melissa McCradden, Michael D Abràmoff, Pasha Normahani, Sheraz R Markar, Stephanie Chang, Xiaoxuan Liu, Susan Mallett, Shravya Shetty, Alastair Denniston, Gary S Collins, David Moher, Penny Whiting, Patrick M Bossuyt, Ara Darzi</div><div class="links"><a href="https://www.nature.com/articles/s41591-021-01517-0" rel="noopener" target="_blank"> Nature Medicine, October 2021 </a></div></div></details></article>
+<article class="pub"><h4><a href="https://www.nature.com/articles/s41746-021-00520-6" target="_blank" rel="noopener">Biological data annotation via a human-augmenting AI-based labeling system</a></h4><p class="venue">Nature Digital Medicine, October 2021</p><details><summary>Authors and links</summary><div class="more"><div>Douwe van der Wal, Iny Jhun, Israa Laklouk, Jeff Nirschl, Lara Richer, Rebecca Rojansky, Talent Theparee, Joshua Wheeler, Jörg Sander, Felix Feng, Osama Mohamad, Silvio Savarese, Richard Socher, <strong>Andre Esteva</strong></div><div class="links"><a href="https://www.nature.com/articles/s41746-021-00520-6" rel="noopener" target="_blank"> Nature Digital Medicine, October 2021 </a> <br/> <a href="https://www.psychologytoday.com/us/blog/the-future-brain/202110/ai-helps-humans-annotate-biological-data-in-real-time" rel="noopener" target="_blank"> Psychology Today </a> <br/></div></div></details></article>
+<article class="pub"><h4><a href="https://www.nature.com/articles/s41746-021-00437-0" target="_blank" rel="noopener">CO-Search: COVID-19 Information Retrieval with Semantic Search, Question Answering, and Abstractive Summarization</a></h4><p class="venue">Nature Digital Medicine, April 2021</p><details><summary>Authors and links</summary><div class="more"><div><strong>Andre Esteva</strong>, Anuprit Kale, Romain Paulus, Kazuma Hashimoto, Wenpeng Yin, Dragomir Radev, Richard Socher</div><div class="links"><a href="https://www.nature.com/articles/s41746-021-00437-0" rel="noopener" target="_blank"> Nature Digital Medicine, April 2021 </a> <br/> <a href="assets/covid_search.pdf" rel="noopener" target="_blank"> PDF </a> <br/> <a href="https://sfr-med.com/search" rel="noopener" target="_blank"> Demo: Search Engine </a> <br/> <a href="https://castorini.github.io/TREC-COVID/round5/" rel="noopener" target="_blank"> Leaderboard </a> <br/> Selected Press: <ul> <li> <a href="https://www.forbes.com/sites/gilpress/2020/06/18/creating-planet-data-to-fight-covid-19-and-future-healthcare-emergencies/#1cb0d7046e24" rel="noopener" target="_blank"> Forbes </a> </li> <li> <a href="https://www.techrepublic.com/article/salesforce-research-develops-covid-19-search-engine/" rel="noopener" target="_blank"> TechRepublic </a> </li> <li> <a href="https://www.datanami.com/2020/06/19/salesforce-launches-covid-19-search-to-sift-through-pandemic-studies/" rel="noopener" target="_blank"> Datanami </a> </li> </ul></div></div></details></article>
+<article class="pub"><h4><a href="https://www.nature.com/articles/s41746-020-00376-2/metrics" target="_blank" rel="noopener">Deep learning-enabled medical computer vision</a></h4><p class="venue">Nature Digital Medicine, January 2021</p><details><summary>Authors and links</summary><div class="more"><div><strong>Andre Esteva</strong>, Katherine Chou, Serena Yeung, Nikhil Naik, Ali Madani, Ali Mottaghi, Yun Liu, Eric Topol, Jeff Dean &amp; Richard Socher <br/></div><div class="links"><a href="https://www.nature.com/articles/s41746-020-00376-2/metrics" rel="noopener" target="_blank"> Nature Digital Medicine, January 2021 </a> <br/> <a href="https://www.nature.com/articles/s41746-020-00376-2/metrics" rel="noopener" target="_blank"> 3rd most read Nature DM paper of a similar age </a> <br/></div></div></details></article></div></div>
+<div class="year"><h3>2020</h3><div class="items"><article class="pub"><h4><a href="https://www.nature.com/articles/s41467-020-19334-3" target="_blank" rel="noopener">Deep learning-enabled breast cancer hormonal receptor status determination from base-level H&amp;E stains.</a></h4><p class="venue">Nature Communications, November 2020</p><details><summary>Authors and links</summary><div class="more"><div>Nikhil Naik, Ali Madani, <strong>Andre Esteva</strong>, Nitish Keskar, Michael Press, Dan Ruderman, David Agus, Richard Socher <br/></div><div class="links"><a href="https://www.nature.com/articles/s41467-020-19334-3" rel="noopener" target="_blank"> Nature Communications, November 2020 </a> <br/> <a href="https://venturebeat.com/2020/12/10/salesforce-claims-its-ai-can-spot-signs-of-breast-cancer-with-92-accuracy/" rel="noopener" target="_blank"> VentureBeat Article </a> <br/> <a href="https://blog.einstein.ai/receptornet/" rel="noopener" target="_blank"> Blog Post </a></div></div></details></article>
+<article class="pub"><h4><a href="https://www.nature.com/articles/s41746-020-00336-w" target="_blank" rel="noopener">Best practices for authors of healthcare-related artificial intelligence manuscripts</a></h4><p class="venue">Nature Digital Medicine, October 2020</p><details><summary>Authors and links</summary><div class="more"><div>Sujay Kakarmath, <strong>Andre Esteva</strong>, Rima Arnaout, Hugh Harvey, Santosh Kumar, Evan Muse, Feng Dong, Leia Wedlund &amp; Joseph Kvedar <br/></div><div class="links"><a href="https://www.nature.com/articles/s41746-020-00336-w" rel="noopener" target="_blank"> Nature Digital Medicine, October 2020 </a> <br/></div></div></details></article>
+<article class="pub has-cover"><div><h4><a href="https://www.nature.com/articles/s41591-020-1034-x" target="_blank" rel="noopener">Reporting guidelines for clinical trial reports for interventions involving artificial intelligence: the CONSORT-AI extension</a></h4><h4><a href="https://www.nature.com/articles/s41591-020-1037-7" target="_blank" rel="noopener">Guidelines for clinical trial protocols for interventions involving artificial intelligence: the SPIRIT-AI Extension</a></h4><p class="venue">Nature Medicine, September 2020</p><details><summary>Authors and links</summary><div class="more"><div>Xiaoxuan Liu, Samantha Cruz Rivera, David Moher, Melanie J. Calvert, Alastair K. Denniston Aaron Y. Lee, Adrian Jonas, An-Wen Chan, Ara Darzi, Christopher Holmes, Christopher Yau, Hutan Ashrafian, Jonathan J. Deeks, Lavinia Ferrante di Ruffano, Livia Faes, Pearse A. Keane, Sebastian J. Vollmer, <strong> Andre Esteva </strong>, Andrew L. Beam, An-Wen Chan, Maria Beatrice Panico, Cecilia S. Lee, Charlotte Haug, Christopher J. Kelly, Christopher Yau, Cynthia Mulrow, Cyrus Espinoza, John Fletcher, David Moher, Dina Paltoo, Elaine Manna, Gary Price, Gary S. Collins, Hugh Harvey, James Matcham, Joao Monteiro, M. Khair ElZarrad, Lavinia Ferrante di Ruffano, Luke Oakden-Rayner, Melanie J. Calvert, Melissa McCradden, Pearse A. Keane, Richard Savage, Robert Golub, Rupa Sarkar &amp; Samuel Rowley</div><div class="links">Article Venues: <ul> <li> Nature Medicine: <a href="https://www.nature.com/articles/s41591-020-1034-x" rel="noopener" target="_blank"> CONSORT-AI, </a> <a href="https://www.nature.com/articles/s41591-020-1037-7" rel="noopener" target="_blank"> SPIRIT-AI </a> </li> <li> The Lancet Digital Health: <a href="http://www.thelancet.com/journals/landig/article/PIIS2589-7500(20)30218-1/fulltext" rel="noopener" target="_blank"> CONSORT-AI, </a> <a href="https://www.thelancet.com/journals/landig/article/PIIS2589-7500(20)30219-3/fulltext" rel="noopener" target="_blank"> SPIRIT-AI </a> </li> <li> The British Medical Journal (BMJ): <a href="https://www.bmj.com/content/370/bmj.m3164" rel="noopener" target="_blank"> CONSORT-AI, </a> <a href="https://www.bmj.com/content/370/bmj.m3210" rel="noopener" target="_blank"> SPIRIT-AI </a> </li> </ul> Selected Press: <ul> <li> <a href="https://www.theguardian.com/technology/2020/sep/09/ai-standards-launched-help-tackle-problem-overhyped-studies-artificial-intelligence" rel="noopener" target="_blank"> The Guardian </a> </li> <li> <a href="https://www.technologyreview.com/2020/09/11/1008335/new-standards-for-ai-clinical-trials-will-help-spot-snake-oil-and-hype/" rel="noopener" target="_blank"> MIT Tech Review </a> </li> </ul> Awards: <ul> <li><a href="https://www.nature.com/articles/s41591-020-01147-y" rel="noopener" target="_blank">Notable Advances of 2020, Nature Medicine</a></li> </ul></div></div></details></div><a class="cover" href="https://www.nature.com/nm/volumes/26/issues/9" target="_blank" rel="noopener"><img src="assets/nature_med_cover.png" alt="Nature Medicine cover, September 2020"><span>Cover article</span></a></article>
+<article class="pub"><h4><a href="https://www.nature.com/articles/s41551-020-0534-9#auth-23" target="_blank" rel="noopener">A mountable toilet system for personalized health monitoring</a></h4><p class="venue">Nature Biomedical Engineering, April 2020</p><details><summary>Authors and links</summary><div class="more"><div>Seung-min Park, Daeyoun D. Won, Brian J. Lee, Diego Escobedo, <strong>Andre Esteva</strong>, Amin Aalipour, T. Jessie Ge, Jung Ha Kim, Susie Suh, Elliot H. Choi, Alexander X. Lozano, Chengyang Yao, Sunil Bodapati, Friso B. Achterberg, Jeesu Kim, Hwan Park, Youngjae Choi, Woo Jin Kim, Jung Ho Yu, Alexander M. Bhatt, Jong Kyun Lee, Ryan Spitler, Shan X. Wang &amp; Sanjiv S. Gambhir <br/></div><div class="links"><a href="https://www.nature.com/articles/s41551-020-0534-9#auth-23" rel="noopener" target="_blank"> Nature Biomedical Engineering, April 2020 </a> <br/> <a href="https://www.nature.com/articles/s41551-020-0534-9/metrics" rel="noopener" target="_blank"> Article Metrics </a> <ul> <li>Ranked #1 amongst all Nature BME papers</li> <li>Covered by over 100 news outlets</li> <li>Tweeted over 15,000 times</li> </ul></div></div></details></article></div></div>
+<div class="year"><h3>2019</h3><div class="items"><article class="pub"><h4><a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(19)32726-6/fulltext" target="_blank" rel="noopener">Can skin cancer diagnosis be transformed by AI?</a></h4><p class="venue">The Lancet, November 2019</p><details><summary>Authors and links</summary><div class="more"><div><strong>Andre Esteva</strong>, Eric Topol <br/></div><div class="links"><a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(19)32726-6/fulltext" rel="noopener" target="_blank"> The Lancet, November 2019 </a> <br/> <a href="assets/esteva_topol_lancet_2019.pdf" rel="noopener" target="_blank"> PDF </a></div></div></details></article>
+<article class="pub has-cover"><div><h4><a href="https://www.nature.com/articles/s41591-018-0316-z" target="_blank" rel="noopener">A Guide to Deep Learning in Healthcare</a></h4><p class="venue">Nature Medicine, January 2019</p><details><summary>Authors and links</summary><div class="more"><div><strong>Andre Esteva<sup>*</sup></strong>, Alexandre Robicquet<sup>*</sup>, Bharath Ramsundar<sup>#</sup>, Volodymr Kuleshov<sup>#</sup>, Katherine Chou<sup>#</sup>, Mark DePristo<sup>#</sup>, Claire Cui<sup>†</sup>, Greg Corrado<sup>†</sup>, Sebastian Thrun<sup>†</sup>, Jeff Dean <br/> <sup>*</sup>equal contribution authors<br/> <sup>#</sup>equal contribution authors<br/> <sup>†</sup>equal contribution authors<br/></div><div class="links"><a href="https://www.nature.com/articles/s41591-018-0316-z" rel="noopener" target="_blank"> Nature Medicine, January 2019 </a> <br/> <a href="https://rdcu.be/bfKRc" rel="noopener" target="_blank"> Open-source PDF </a> <br/> <a href="https://www.nature.com/articles/s41591-018-0316-z/metrics" rel="noopener" target="_blank"> Article Metrics </a> <ul> <li>Ranked #8 amongst all Nature Medicine papers of a similar age</li> <li>Covered by 5 news outlets</li> <li>Tweeted over 600 times</li> </ul></div></div></details></div><a class="cover" href="https://www.nature.com/nm/volumes/25/issues/1" target="_blank" rel="noopener"><img src="assets/nature_medicine.png" alt="Nature Medicine cover, January 2019"><span>Cover article</span></a></article></div></div>
+<div class="year"><h3>2018</h3><div class="items"><article class="pub"><h4><a href="https://www.cell.com/cell/fulltext/S0092-8674(18)30364-7" target="_blank" rel="noopener">In Silico Labeling: Predicting Fluorescent Labels in Unlabeled Images</a></h4><p class="venue">Cell, April 2018</p><details><summary>Authors and links</summary><div class="more"><div>Eric Christiansen*, Samuel Yang, Dale Ando<sup>#</sup>, Ashkan Javaherian<sup>#</sup>, Gaia Skibinski<sup>#</sup>, Scott Lipnick,<sup>#</sup>, Elliot Mount<sup>†</sup>, Alison O’Neil<sup>†</sup>, Kevan Shah<sup>†</sup>, Alicia K. Lee<sup>†</sup>, Piyush Goyal<sup>†</sup>, Liam Fedus<sup>†</sup>, Ryan Poplin<sup>†</sup>, <strong>Andre Esteva</strong>, Lee Rubin, Philip Nelson*, Steven Finkbeiner* <br/> <sup>#</sup>These authors made comparable contributions<br/> <sup>†</sup>These authors made comparable contributions</div><div class="links"><a href="https://www.cell.com/cell/fulltext/S0092-8674(18)30364-7" rel="noopener" target="_blank"> Cell, April 2018 </a> <br/> <a href="assets/cell_article.pdf" rel="noopener" target="_blank"> PDF </a> <br/> <a href="https://plu.mx/plum/a/?doi=10.1016/j.cell.2018.03.040&amp;theme=plum-jbs-theme&amp;hideUsage=true" rel="noopener" target="_blank"> Article Metrics </a> <ul> <li>Covered by 8 news outlets</li> <li>Tweeted over 600 times</li> </ul></div></div></details></article>
+<article class="pub"><h4><a href="https://searchworks.stanford.edu/view/12362537" target="_blank" rel="noopener">Artificial Intelligence in Healthcare and Medicine: <i>Enhancing the Expert</i></a></h4><p class="venue">Stanford Archive - Winter Quarter 2018</p><details><summary>Authors and links</summary><div class="more"><div><strong>Andre Esteva</strong> <br/> PhD Thesis</div><div class="links"><a href="https://searchworks.stanford.edu/view/12362537" rel="noopener" target="_blank"> Stanford Archive - Winter Quarter 2018 </a> <br/> <a href="assets/phd_thesis.pdf" rel="noopener" target="_blank"> PDF </a></div></div></details></article></div></div>
+<div class="year"><h3>2017</h3><div class="items"><article class="pub has-cover"><div><h4><a href="http://www.nature.com/doifinder/10.1038/nature21056" target="_blank" rel="noopener">Dermatologist-level Classification of Skin Cancer with Deep Neural Networks</a></h4><p class="venue">Nature Letter, January 2017</p><details><summary>Authors and links</summary><div class="more"><div><strong> Andre Esteva</strong>*, Brett Kuprel*, Rob Novoa, Justin Ko, Susan M. Swetter, Helen Blau, Sebastian Thrun <br/> *equal contribution authors</div><div class="links"><a href="http://www.nature.com/doifinder/10.1038/nature21056" rel="noopener" target="_blank"> Nature Letter, January 2017 </a> <br/> <a href="http://www.nature.com/doifinder/10.1038/nature21492" rel="noopener" target="_blank"> Nature News and Views </a> <br/> <a href="https://www.youtube.com/watch?v=IvmLEq9piJ4" rel="noopener" target="_blank"> Nature Video (YouTube) </a> <br/> <a href="http://www.nature.com/nrc/journal/vaop/ncurrent/full/nrc.2017.10.html" rel="noopener" target="_blank"> Nature Reviews Cancer </a> <br/> <a href="assets/nature_skincancer.pdf" rel="noopener" target="_blank"> PDF </a> <br/> <a href="https://www.nature.com/articles/nature21056/metrics" rel="noopener" target="_blank"> Article Metrics </a> <ul> <li>Ranked #4 amongst all Nature papers of a similar age</li> <li>Covered by over 200 news outlets</li> <li>Tweeted over 2,000 times</li> </ul> Awards <ul> <li><a href="https://www.nature.com/immersive/d42859-020-00083-8/index.html" rel="noopener" target="_blank">Milestones in Cancer over 20 years, Nature</a></li> </ul></div></div></details></div><a class="cover" href="http://cs.stanford.edu/people/esteva/nature" target="_blank" rel="noopener"><img src="assets/nature-cover.jpg" alt="Nature cover, February 2017"><span>Cover article</span></a></article></div></div>
+</section>
+</main>
+</body>
 </html>
